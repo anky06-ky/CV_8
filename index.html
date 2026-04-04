@@ -2,339 +2,487 @@
 <html lang="vi">
 <head>
     <meta charset="UTF-8" />
-    <title>CV - Trần An Kỳ | Công nghệ thông tin</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CV - Trần An Kỳ | Sinh viên Công nghệ thông tin</title>
     <style>
+        :root {
+            --bg: #eef2f7;
+            --card: #ffffff;
+            --sidebar-top: #16324f;
+            --sidebar-bottom: #0b1f33;
+            --text: #16202a;
+            --muted: #617182;
+            --line: #d9e2ec;
+            --accent: #d97706;
+            --accent-soft: #fff3e6;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
 
         body {
-            background: #f3f4f6;
-            color: #111827;
-            padding: 24px;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background:
+                radial-gradient(circle at top left, #ffffff 0%, rgba(255, 255, 255, 0) 30%),
+                linear-gradient(180deg, #f7f9fc 0%, var(--bg) 100%);
+            color: var(--text);
+            padding: 28px;
         }
 
         .cv-container {
-            max-width: 900px;
+            max-width: 980px;
             margin: 0 auto;
-            background: #ffffff;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+            background: var(--card);
+            border-radius: 20px;
             overflow: hidden;
+            box-shadow: 0 18px 50px rgba(15, 23, 42, 0.14);
             display: grid;
-            grid-template-columns: 1fr 2fr;
-        }
-
-        @media (max-width: 768px) {
-            .cv-container {
-                grid-template-columns: 1fr;
-            }
+            grid-template-columns: 320px 1fr;
         }
 
         .sidebar {
-            background: linear-gradient(180deg, #1f2937, #111827);
-            color: #f9fafb;
-            padding: 24px 20px;
-        }
-
-        .sidebar h1 {
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 4px;
-        }
-
-        .sidebar h2 {
-            font-size: 14px;
-            font-weight: 500;
-            color: #9ca3af;
-            margin-bottom: 16px;
+            background: linear-gradient(180deg, var(--sidebar-top), var(--sidebar-bottom));
+            color: #f8fafc;
+            padding: 28px 24px;
         }
 
         .avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 999px;
-            background: #374151;
-            margin-bottom: 16px;
-            border: 3px solid #4b5563;
-            background-size: cover;
-            background-position: center;
+            width: 128px;
+            height: 128px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.18);
+            background: #34506d center / cover no-repeat;
+            margin-bottom: 18px;
+        }
+
+        .name {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.15;
+        }
+
+        .role {
+            margin-top: 8px;
+            color: #c8d6e5;
+            font-size: 15px;
+            line-height: 1.5;
         }
 
         .sidebar-section {
-            margin-bottom: 20px;
+            margin-top: 28px;
         }
 
-        .sidebar-section-title {
-            font-size: 13px;
+        .sidebar-title {
+            font-size: 12px;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
-            font-weight: 600;
-            color: #9ca3af;
-            margin-bottom: 8px;
+            letter-spacing: 0.16em;
+            color: #9fb3c8;
+            margin-bottom: 10px;
+            font-weight: 700;
         }
 
         .sidebar p,
         .sidebar li,
         .sidebar a {
             font-size: 13px;
-            line-height: 1.5;
-        }
-
-        .sidebar a {
-            color: #e5e7eb;
+            line-height: 1.65;
+            color: #f8fafc;
             text-decoration: none;
         }
 
-        .sidebar a:hover {
-            text-decoration: underline;
+        .sidebar ul {
+            padding-left: 18px;
+        }
+
+        .sidebar li + li,
+        .main li + li {
+            margin-top: 4px;
         }
 
         .tag-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
-            margin-top: 6px;
+            gap: 8px;
         }
 
         .tag {
-            background: #111827;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 999px;
-            padding: 4px 10px;
-            font-size: 11px;
-            color: #e5e7eb;
+            padding: 5px 10px;
+            font-size: 12px;
         }
 
         .main {
-            padding: 24px 28px;
+            padding: 30px 32px;
         }
 
-        .section {
-            margin-bottom: 20px;
+        .section + .section {
+            margin-top: 24px;
         }
 
         .section-title {
-            font-size: 16px;
-            font-weight: 700;
+            display: inline-block;
+            font-size: 13px;
             text-transform: uppercase;
-            letter-spacing: 0.12em;
-            color: #4b5563;
-            border-bottom: 2px solid #e5e7eb;
-            padding-bottom: 4px;
-            margin-bottom: 10px;
+            letter-spacing: 0.15em;
+            font-weight: 700;
+            color: #274c77;
+            background: #edf4fb;
+            border-radius: 999px;
+            padding: 6px 12px;
+            margin-bottom: 12px;
+        }
+
+        .summary {
+            font-size: 14px;
+            line-height: 1.75;
+            color: #314152;
         }
 
         .item {
-            margin-bottom: 10px;
+            padding: 14px 0;
+            border-top: 1px solid var(--line);
+        }
+
+        .item:first-of-type {
+            border-top: none;
+            padding-top: 4px;
         }
 
         .item-header {
             display: flex;
             justify-content: space-between;
             gap: 16px;
+            align-items: flex-start;
         }
 
         .item-title {
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.45;
         }
 
         .item-subtitle {
             font-size: 13px;
-            color: #6b7280;
+            color: var(--muted);
+            margin-top: 2px;
         }
 
         .item-date {
             font-size: 12px;
-            color: #9ca3af;
+            color: var(--muted);
             white-space: nowrap;
-        }
-
-        .item-desc {
-            font-size: 13px;
-            color: #4b5563;
-            margin-top: 4px;
+            background: var(--accent-soft);
+            border-radius: 999px;
+            padding: 4px 10px;
         }
 
         .item-list {
-            margin-top: 4px;
+            margin-top: 8px;
             padding-left: 18px;
         }
 
         .item-list li {
             font-size: 13px;
-            color: #374151;
-            margin-bottom: 3px;
+            color: #243443;
+            line-height: 1.65;
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        @media (max-width: 840px) {
+            body {
+                padding: 14px;
+            }
+
+            .cv-container {
+                grid-template-columns: 1fr;
+            }
+
+            .main,
+            .sidebar {
+                padding: 24px 20px;
+            }
+
+            .item-header {
+                flex-direction: column;
+            }
+
+            .item-date {
+                white-space: normal;
+            }
+        }
+
+        @media print {
+            @page {
+                margin: 0;
+                size: A4 portrait;
+            }
+            body {
+                padding: 0;
+                background: #ffffff;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            .cv-container {
+                margin: 0;
+                box-shadow: none;
+                border-radius: 0;
+                max-width: 100%;
+                width: 100%;
+                display: table;
+            }
+            .sidebar {
+                display: table-cell;
+                width: 300px;
+                padding: 40px 24px;
+                background: linear-gradient(180deg, var(--sidebar-top), var(--sidebar-bottom)) !important;
+            }
+            .main {
+                display: table-cell;
+                padding: 40px 32px;
+                vertical-align: top;
+            }
+            .section, .item {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            .item {
+                margin-bottom: 2px;
+            }
         }
     </style>
 </head>
 <body>
-<div class="cv-container">
-    <!-- BÊN TRÁI: THÔNG TIN CÁ NHÂN -->
-    <aside class="sidebar">
-        <!-- Ảnh đại diện lấy từ file cùng thư mục: Trần An Kỳ - 71K30CNTT04.jpg -->
-        <div class="avatar" style="background-image: url('TranAnKy_2474802010460.jpg');"></div>
+    <div class="cv-container">
+        <aside class="sidebar">
+            <div class="avatar" style="background-image: url('TranAnKy_2474802010460.jpg');"></div>
 
-        <h1>Trần An Kỳ</h1>
-        <h2>Sinh viên Công nghệ thông tin</h2>
+            <div class="name">Trần An Kỳ</div>
+            <div class="role">Sinh viên Công nghệ thông tin<br />Định hướng Frontend / Web Development / Data</div>
 
-        <div class="sidebar-section">
-            <div class="sidebar-section-title">Thông tin liên hệ</div>
-            <p>Email: <a href="mailto:email@gmail.com">trananky206@gmail.com</a></p>
-            <p>Điện thoại: 0832116790</p>
-            <p>Địa chỉ: Lý Chính Thắng, Võ Thị Sáu, Quận 3. Tp.HCM</p>
-            <p>GitHub: <a href="https://github.com/anky06-ky/" target="_blank">github.com/username</a></p>
-            <p>LinkedIn: <a href="https://www.linkedin.com/in/anky06/" target="_blank">linkedin.com/in/username</a></p>
-        </div>
-
-        <div class="sidebar-section">
-            <div class="sidebar-section-title">Kỹ năng chính</div>
-            <div class="tag-list">
-                <span class="tag">HTML / CSS</span>
-                <span class="tag">JavaScript</span>
-                <span class="tag">React</span>
-                <span class="tag">Node.js</span>
-                <span class="tag">SQL</span>
-                <span class="tag">Git</span>
+            <div class="sidebar-section">
+                <div class="sidebar-title">Thông tin liên hệ</div>
+                <p>Email: <a href="mailto:trananky206@gmail.com">trananky206@gmail.com</a></p>
+                <p>Điện thoại: 0832 116 790</p>
+                <p>Địa chỉ: Gò Vấp, TP.HCM</p>
+                <p>GitHub: <a href="https://github.com/anky06-ky/" target="_blank" rel="noreferrer">github.com/anky06-ky</a></p>
+                <p>LinkedIn: <a href="https://www.linkedin.com/in/anky06/" target="_blank" rel="noreferrer">linkedin.com/in/anky06</a></p>
             </div>
-        </div>
 
-        <div class="sidebar-section">
-            <div class="sidebar-section-title">Kỹ năng mềm</div>
-            <ul>
-                <li>Làm việc nhóm</li>
-                <li>Giao tiếp</li>
-                <li>Tự học, chủ động</li>
-                <li>Quản lý thời gian</li>
-            </ul>
-        </div>
-
-        <div class="sidebar-section">
-            <div class="sidebar-section-title">Ngôn ngữ</div>
-            <p>Tiếng Việt: Bản ngữ</p>
-            <p>Tiếng Anh: Đọc hiểu tài liệu tốt</p>
-        </div>
-    </aside>
-
-    <!-- BÊN PHẢI: NỘI DUNG CHÍNH -->
-    <main class="main">
-        <section class="section">
-            <div class="section-title">Mục tiêu nghề nghiệp</div>
-            <p style="font-size: 13px; color: #374151;">
-                Mong muốn trở thành lập trình viên <b>Web/Backend/Frontend (chọn 1)</b>, 
-                có cơ hội áp dụng kiến thức đã học vào dự án thực tế, 
-                rèn luyện kỹ năng lập trình, quy trình làm việc chuyên nghiệp và 
-                đóng góp vào sản phẩm chất lượng cho doanh nghiệp.
-            </p>
-        </section>
-
-        <section class="section">
-            <div class="section-title">Học vấn</div>
-
-            <div class="item">
-                <div class="item-header">
-                    <div>
-                        <div class="item-title">Đại học Văn Lang</div>
-                        <div class="item-subtitle">Ngành Công nghệ thông tin</div>
-                    </div>
-                    <div class="item-date">2022 - Nay</div>
-                </div>
-                <div class="item-desc">
-                    GPA: 3.2/4.0  –  Khoa học máy tính 
+            <div class="sidebar-section">
+                <div class="sidebar-title">Kỹ năng chuyên môn</div>
+                <div class="tag-list">
+                    <span class="tag">HTML / CSS / JS</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">PHP</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">C++</span>
+                    <span class="tag">Figma</span>
+                    <span class="tag">Git / GitHub</span>
                 </div>
             </div>
-        </section>
 
-        <section class="section">
-            <div class="section-title">Kinh nghiệm / Dự án</div>
-
-            <!-- Dự án 1 -->
-            <div class="item">
-                <div class="item-header">
-                    <div>
-                        <div class="item-title">Website quản lý sinh viên</div>
-                        <div class="item-subtitle">Dự án môn học – Vai trò: Lập trình viên chính</div>
-                    </div>
-                    <div class="item-date">2024</div>
-                </div>
-                <ul class="item-list">
-                    <li>Sử dụng <b>HTML, CSS, JavaScript, PHP, MySQL</b> để xây dựng hệ thống quản lý sinh viên (thêm/sửa/xóa/tìm kiếm).</li>
-                    <li>Thiết kế giao diện thân thiện, responsive cho cả máy tính và thiết bị di động.</li>
-                    <li>Áp dụng mô hình MVC cơ bản, phân quyền người dùng (admin, giảng viên).</li>
+            <div class="sidebar-section">
+                <div class="sidebar-title">Kỹ năng mềm</div>
+                <ul>
+                    <li>Làm việc nhóm và hỗ trợ đồng đội</li>
+                    <li>Chủ động học công nghệ mới</li>
+                    <li>Quản lý thời gian hiệu quả</li>
+                    <li>Giao tiếp rõ ràng, thân thiện</li>
                 </ul>
             </div>
 
-            <!-- Dự án 2 -->
-            <div class="item">
-                <div class="item-header">
-                    <div>
-                        <div class="item-title">Ứng dụng ghi chú cá nhân</div>
-                        <div class="item-subtitle">Dự án cá nhân</div>
+            <div class="sidebar-section">
+                <div class="sidebar-title">Ngôn ngữ</div>
+                <p>Tiếng Anh: Đọc hiểu tài liệu kỹ thuật</p>
+            </div>
+        </aside>
+
+        <main class="main">
+            <section class="section">
+                <div class="section-title">Mục tiêu nghề nghiệp</div>
+                <p class="summary">
+                    Tìm kiếm cơ hội <span class="highlight">thực tập hoặc fresher Frontend/Web</span>. Muốn làm trong môi trường quy trình rõ ràng để áp dụng kiến thức, tối ưu trải nghiệm người dùng và hoàn thiện kỹ năng xây dựng sản phẩm web ổn định, dễ bảo trì.
+                </p>
+            </section>
+
+            <section class="section">
+                <div class="section-title">Dự án nổi bật</div>
+
+                <div class="item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">LumiBeauty Telegram Bot</div>
+                            <div class="item-subtitle">Dự án cá nhân - Bot tư vấn mỹ phẩm</div>
+                        </div>
+                        <div class="item-date">2026</div>
                     </div>
-                    <div class="item-date">2023</div>
+                    <ul class="item-list">
+                        <li>Phát triển chatbot Telegram tự động tư vấn sản phẩm bằng <strong>Python</strong>.</li>
+                        <li>Thiết kế lưu trữ người dùng, sản phẩm với <strong>Azure Cosmos DB</strong>.</li>
+                        <li>Tích hợp AI gợi ý sản phẩm dựa trên hồ sơ và nhu cầu khách hàng.</li>
+                    </ul>
                 </div>
-                <ul class="item-list">
-                    <li>Phát triển ứng dụng ghi chú đơn giản sử dụng <b>React</b> và lưu trữ dữ liệu trên <b>LocalStorage</b>.</li>
-                    <li>Chức năng: tạo, sửa, xóa, tìm kiếm ghi chú theo từ khóa.</li>
-                    <li>Triển khai demo trên GitHub Pages để giới thiệu với nhà tuyển dụng.</li>
-                </ul>
-            </div>
-        </section>
 
-        <section class="section">
-            <div class="section-title">Hoạt động & Thành tích</div>
-
-            <div class="item">
-                <div class="item-header">
-                    <div>
-                        <div class="item-title">Tham gia CLB VLTech Đại Học Văn Lang</div>
-                        <div class="item-subtitle">Thành viên ban kỹ thuật</div>
+                <div class="item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Website Thương mại điện tử Nội thất</div>
+                            <div class="item-subtitle">Dự án sinh viên - Website bán nội thất</div>
+                        </div>
+                        <div class="item-date">2024</div>
                     </div>
-                    <div class="item-date">2023 - Nay</div>
+                    <ul class="item-list">
+                        <li>Xây dựng web kiến trúc <strong>MVC</strong> với <strong>PHP thuần</strong> và <strong>MySQL</strong>.</li>
+                        <li>Hoàn thiện luồng E-commerce: giỏ hàng, thanh toán, quản trị đơn và phân quyền.</li>
+                        <li>Tối ưu giao diện responsive bằng HTML/CSS/JavaScript (Vanilla).</li>
+                    </ul>
                 </div>
-                <ul class="item-list">
-                    <li>Tham gia tổ chức các buổi workshop về Web, Git, và thuật toán cơ bản.</li>
-                    <li>Cùng team thực hiện các mini project để luyện tập kỹ năng.</li>
-                </ul>
-            </div>
+            </section>
 
-            <div class="item">
-                <div class="item-header">
-                    <div>
-                        <div class="item-title">Cuộc thi Lập trình OLP AI</div>
-                        <div class="item-subtitle">Top 68 Toàn Quốc</div>
+            <section class="section">
+                <div class="section-title">Hoạt động & thành tích</div>
+
+                <div class="item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">CLB VLTech - Đại học Văn Lang</div>
+                            <div class="item-subtitle">Thành viên ban kỹ thuật</div>
+                        </div>
+                        <div class="item-date">2023 - hiện tại</div>
                     </div>
-                    <div class="item-date">2024</div>
+                    <ul class="item-list">
+                        <li>Hỗ trợ workshop kỹ thuật, hướng dẫn sinh viên mới.</li>
+                        <li>Thực hiện mini project nhóm, luyện tư duy giải quyết vấn đề.</li>
+                    </ul>
                 </div>
-            </div>
-        </section>
 
-        <section class="section">
-            <div class="section-title">Chứng chỉ & Khóa học</div>
+                <div class="item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Olympic Trí tuệ Nhân tạo Sinh viên Việt Nam</div>
+                            <div class="item-subtitle">Cuộc thi cấp Quốc gia - Đội Crucial</div>
+                        </div>
+                        <div class="item-date">2024</div>
+                    </div>
+                    <ul class="item-list">
+                        <li>Đạt <strong>Hạng 68 Toàn quốc</strong> trong kỳ thi AI chuyên sâu.</li>
+                        <li>Đại diện trường tham gia First Round khu vực miền Nam.</li>
+                    </ul>
+                </div>
 
-            <div class="item">
-                <div class="item-title">Chứng chỉ Lập trình Web cơ bản</div>
-                <div class="item-subtitle">Trung tâm Coursera</div>
-            </div>
-            <div class="item">
-                <div class="item-title">Khóa học JavaScript từ cơ bản đến nâng cao</div>
-                <div class="item-subtitle">Online trên Coursera – 2024</div>
-            </div>
-        </section>
+                <div class="item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Google Student Ambassador</div>
+                            <div class="item-subtitle">Đại sứ Sinh viên Google</div>
+                        </div>
+                        <div class="item-date">2026</div>
+                    </div>
+                    <ul class="item-list">
+                        <li>Kết nối cộng đồng sinh viên, lan tỏa chương trình Google for Students.</li>
+                    </ul>
+                </div>
+            </section>
 
-        <section class="section">
-            <div class="section-title">Thông tin thêm</div>
-            <p style="font-size: 13px; color: #374151;">
-                Sẵn sàng thực tập/part-time trong lĩnh vực phát triển phần mềm. 
-                Có laptop cá nhân, chủ động thời gian, mong muốn học hỏi và gắn bó lâu dài nếu phù hợp.
-            </p>
-        </section>
-    </main>
-</div>
+            <section class="section">
+                <div class="section-title">Chứng chỉ & khóa học</div>
+
+                <div class="item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Chuyên ngành Google Business Intelligence</div>
+                            <div class="item-subtitle">Google</div>
+                        </div>
+                        <div class="item-date">11/2024</div>
+                    </div>
+                    <ul class="item-list">
+                        <li>ID: SVVSCDSJ3KFU</li>
+                    </ul>
+                </div>
+
+                <div class="item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Gemini Certified Educator</div>
+                            <div class="item-subtitle">Google for Education</div>
+                        </div>
+                        <div class="item-date">03/2026 - 03/2029</div>
+                    </div>
+                    <ul class="item-list">
+                        <li>ID: 175938401</li>
+                    </ul>
+                </div>
+
+                <div class="item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Gemini Certified University Student</div>
+                            <div class="item-subtitle">Google for Education</div>
+                        </div>
+                        <div class="item-date">12/2025 - 12/2028</div>
+                    </div>
+                    <ul class="item-list">
+                        <li>ID: 169254722</li>
+                    </ul>
+                </div>
+
+                <div class="item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Foundations of Cybersecurity</div>
+                            <div class="item-subtitle">Google</div>
+                        </div>
+                        <div class="item-date">02/2026</div>
+                    </div>
+                    <ul class="item-list">
+                        <li>ID: V4KL0PNAAX4B</li>
+                    </ul>
+                </div>
+
+                <div class="item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Google IT Automation with Python Specialization</div>
+                            <div class="item-subtitle">Google</div>
+                        </div>
+                        <div class="item-date">11/2024</div>
+                    </div>
+                    <ul class="item-list">
+                        <li>ID: 0SBU6WK9B7F4</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">Học vấn</div>
+                <div class="item">
+                    <div class="item-header">
+                        <div>
+                            <div class="item-title">Đại học Văn Lang</div>
+                            <div class="item-subtitle">Khoa Công nghệ thông tin - Chuyên ngành Trí tuệ nhân tạo</div>
+                        </div>
+                        <div class="item-date">2022 - hiện tại</div>
+                    </div>
+                    <p class="summary">GPA 3.2/4.0; tập trung Trí tuệ nhân tạo và cơ sở dữ liệu.</p>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-title">Thông tin thêm</div>
+                <p class="summary">
+                    Sẵn sàng thực tập, part-time hoặc dự án liên quan Frontend/Web. Có laptop cá nhân, chủ động thời gian và mong muốn gắn bó lâu dài nếu môi trường phù hợp.
+                </p>
+            </section>
+        </main>
+    </div>
 </body>
 </html>
-
